@@ -1,0 +1,247 @@
+
+<style>
+:root{--bg:#F7F6F3;--surface:#FFFFFF;--surface2:#F2F0EC;--border:#E4E1D9;--border2:#D0CCBF;--text:#1A1916;--text2:#6B6860;--text3:#A09D96;--accent:#3D35C8;--accent-light:#ECEAFF;--accent-mid:#7B74E8;--green:#1A7F5A;--green-light:#E4F5EE;--amber:#B45309;--amber-light:#FEF3C7;--red:#B91C1C;--red-light:#FEE2E2;--teal:#0F6E8A;--teal-light:#E0F4FA;--radius:10px;--radius-sm:6px;--shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);--shadow-md:0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+.shell{max-width:960px;margin:0 auto;padding:0 0 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 16px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:30px;height:30px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:15px;font-weight:600;letter-spacing:-0.3px}
+.brand-by{font-size:10px;color:var(--text3);margin-top:1px}
+.brand-badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:99px;background:var(--accent-light);color:var(--accent);border:1px solid #C5C0F5}
+.nav-tabs{display:flex;gap:2px}
+.tab{font-size:12px;font-weight:400;padding:6px 14px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s}
+.tab:hover{background:var(--surface2);color:var(--text)}
+.tab.active{background:var(--surface);color:var(--text);font-weight:500;box-shadow:var(--shadow);border:1px solid var(--border)}
+.view{display:none}.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:10px}
+.card-title{font-size:14px;font-weight:600;margin-bottom:16px;letter-spacing:-0.2px}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:11px;font-weight:500;color:var(--text2);margin-bottom:4px;letter-spacing:0.01em}
+.form-input{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-size:12px;transition:border-color 0.15s;outline:none}
+.form-input:focus{border-color:var(--accent);background:var(--surface)}
+textarea.form-input{min-height:70px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.pill{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--border);cursor:pointer;color:var(--text2);background:var(--bg);transition:all 0.15s;user-select:none}
+.pill:hover{border-color:var(--border2);color:var(--text)}
+.pill.on{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent);font-weight:500}
+.ai-hint{display:none;background:var(--accent-light);border:1px solid #C5C0F5;border-radius:var(--radius-sm);padding:9px 12px;font-size:11px;color:var(--accent);margin-bottom:14px;line-height:1.5}
+.ai-lbl{font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:2px;opacity:0.7}
+.btn-primary{width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;transition:opacity 0.15s,transform 0.1s}
+.btn-primary:hover{opacity:0.9}
+.sf-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.sfp{font-size:11px;padding:4px 11px;border-radius:99px;border:1px solid var(--border);cursor:pointer;color:var(--text2);background:var(--surface);transition:all 0.15s}
+.sfp:hover{background:var(--surface2)}
+.sfp.active{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent);font-weight:500}
+.sfp.df{background:var(--green-light);border-color:#86EFAC;color:var(--green)}
+.lcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:7px;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s;box-shadow:var(--shadow)}
+.lcard:hover{border-color:var(--border2);box-shadow:var(--shadow-md)}
+.lcard.open{border-color:var(--accent-mid)}
+.lcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.lcard-title{font-size:12px;font-weight:500;line-height:1.45}
+.lcard-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.badge{font-size:9px;font-weight:500;padding:2px 7px;border-radius:99px;letter-spacing:0.02em}
+.b-purple{background:var(--accent-light);color:var(--accent)}
+.b-teal{background:var(--teal-light);color:var(--teal)}
+.b-amber{background:var(--amber-light);color:var(--amber)}
+.b-red{background:var(--red-light);color:var(--red)}
+.b-gray{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.b-green{background:var(--green-light);color:var(--green)}
+.stage-tag{font-size:9px;font-weight:600;letter-spacing:0.04em;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.prog-wrap{height:3px;border-radius:2px;background:var(--border);margin-top:8px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:var(--accent);transition:width 0.4s}
+.prog-fill.g{background:var(--green)}
+.journey{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.journey.open{display:block}
+.j-step{display:flex;gap:10px}
+.j-rail{display:flex;flex-direction:column;align-items:center;min-width:18px}
+.j-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border2);background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px}
+.j-dot.done{background:var(--green);border-color:var(--green);color:#fff}
+.j-dot.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.j-line{width:2px;flex:1;background:var(--border);margin:2px 0;min-height:10px}
+.j-body{flex:1;padding-bottom:14px}
+.j-sname{font-size:12px;font-weight:500;margin-bottom:4px;color:var(--text)}
+.j-sname.muted{color:var(--text3);font-weight:400}
+.j-checks{display:flex;flex-direction:column;gap:3px;margin-bottom:5px}
+.j-chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.j-chk-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.j-chk.ck-done{color:var(--green)}.j-chk.ck-done .j-chk-dot{background:var(--green)}
+.j-chk.ck-active{color:var(--accent)}.j-chk.ck-active .j-chk-dot{background:var(--accent)}
+.j-chk.ck-todo{color:var(--text3)}.j-chk.ck-todo .j-chk-dot{background:var(--border2)}
+.adv-btn{font-size:10px;padding:4px 10px;border-radius:99px;border:1px solid var(--accent-mid);background:var(--accent-light);color:var(--accent);cursor:pointer;margin-top:3px;font-weight:500;transition:opacity 0.15s}
+.adv-btn:hover{opacity:0.8}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.metric-val{font-size:22px;font-weight:600;letter-spacing:-0.5px;line-height:1.1}
+.metric-lbl{font-size:10px;color:var(--text3);margin-top:2px}
+.dash-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.dash-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.dash-lbl{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px}
+.theme-item{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.theme-name{font-size:11px;flex:1}
+.theme-bar-bg{width:80px;height:4px;border-radius:3px;background:var(--border);overflow:hidden}
+.theme-bar-fill{height:100%;border-radius:3px;background:var(--accent)}
+.theme-cnt{font-size:10px;color:var(--text3);min-width:16px;text-align:right}
+.recent-item{font-size:11px;padding:6px 0;border-bottom:1px solid var(--border);color:var(--text2);line-height:1.4;display:flex;align-items:flex-start;gap:6px}
+.recent-item:last-child{border-bottom:none}
+.rdot{width:5px;height:5px;border-radius:50%;background:var(--accent-mid);flex-shrink:0;margin-top:3px}
+.funnel-wrap{display:flex;align-items:flex-end;gap:7px;height:80px;margin-top:7px}
+.funnel-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.funnel-bar{width:100%;border-radius:4px 4px 0 0;min-height:6px;transition:height 0.4s}
+.funnel-lbl{font-size:9px;color:var(--text3);text-align:center;white-space:nowrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--text);color:#fff;font-size:11px;font-weight:500;padding:9px 16px;border-radius:99px;box-shadow:var(--shadow-md);transition:transform 0.3s ease;pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{font-size:12px;color:var(--text3);padding:14px 0;text-align:center}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<div class="shell">
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8C3 5.24 5.24 3 8 3s5 2.24 5 5-2.24 5-5 5-5-2.24-5-5z" stroke="#fff" stroke-width="1.2"/><path d="M8 5.5v2.75l1.75 1.75" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+    <div><div class="brand-name">LearnLoop</div><div class="brand-by">by SPRKTech</div></div>
+    <span class="brand-badge">MVP Prototype</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab active" onclick="showView('submit',this)">Submit lesson</button>
+    <button class="tab" onclick="showView('tracker',this)">Tracker</button>
+    <button class="tab" onclick="showView('dashboard',this)">Dashboard</button>
+  </div>
+</div>
+
+<div class="view active" id="v-submit">
+  <div class="card">
+    <div class="card-title">Log a new lesson</div>
+    <div class="form-group"><label class="form-label">Lesson title *</label><input class="form-input" id="f-title" placeholder="e.g. Stakeholder sign-off delayed due to unclear RACI" oninput="checkAI(this.value)"></div>
+    <div class="ai-hint" id="ai-hint"><div class="ai-lbl">AI — duplicate detected</div>Similar lesson found: "Governance gaps caused delayed approvals on Route Master R10." Consider merging or cross-referencing.</div>
+    <div class="form-group"><label class="form-label">What happened?</label><textarea class="form-input" id="f-what" placeholder="Describe the situation, what triggered it, the sequence of events..."></textarea></div>
+    <div class="form-group"><label class="form-label">What was the impact?</label><textarea class="form-input" id="f-impact" style="min-height:55px" placeholder="Schedule slip, cost overrun, quality issue, stakeholder friction..."></textarea></div>
+    <div class="form-group"><label class="form-label">Project phase</label>
+      <div class="pill-row" id="phase-row">
+        <span class="pill" onclick="solo(this,'phase-row')">Initiation</span>
+        <span class="pill" onclick="solo(this,'phase-row')">Planning</span>
+        <span class="pill on" onclick="solo(this,'phase-row')">Execution</span>
+        <span class="pill" onclick="solo(this,'phase-row')">Monitoring &amp; control</span>
+        <span class="pill" onclick="solo(this,'phase-row')">Closure</span>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Theme (select all that apply)</label>
+      <div class="pill-row">
+        <span class="pill" onclick="tog(this)">Stakeholder</span>
+        <span class="pill on" onclick="tog(this)">Governance</span>
+        <span class="pill" onclick="tog(this)">Process</span>
+        <span class="pill" onclick="tog(this)">Technical</span>
+        <span class="pill" onclick="tog(this)">Commercial</span>
+        <span class="pill" onclick="tog(this)">People &amp; culture</span>
+        <span class="pill" onclick="tog(this)">Risk</span>
+        <span class="pill" onclick="tog(this)">Tooling</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Impact area</label><select class="form-input"><option>Schedule / time</option><option>Cost / budget</option><option>Quality</option><option>Stakeholder satisfaction</option><option>Team wellbeing</option></select></div>
+      <div class="form-group"><label class="form-label">Severity</label><select class="form-input"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Recommendation — what should be done differently?</label><textarea class="form-input" placeholder="Concrete, actionable recommendation for future projects..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Suggested action owner</label><input class="form-input" placeholder="Name or role"></div>
+      <div class="form-group"><label class="form-label">Supporting evidence (link / ref)</label><input class="form-input" placeholder="Confluence page, email, doc..."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Submitted by</label><input class="form-input" value="Kamal"></div>
+      <div class="form-group"><label class="form-label">Project</label><input class="form-input" value="Royal Mail — LL Programme"></div>
+    </div>
+    <button class="btn-primary" onclick="submitLesson()">Submit lesson for triage →</button>
+  </div>
+</div>
+
+<div class="view" id="v-tracker">
+  <div class="sf-row">
+    <button class="sfp active" onclick="filterBy('all',this)">All lessons</button>
+    <button class="sfp" onclick="filterBy('triage',this)">Triage</button>
+    <button class="sfp" onclick="filterBy('enrich',this)">Enrich</button>
+    <button class="sfp" onclick="filterBy('action',this)">Action</button>
+    <button class="sfp" onclick="filterBy('implement',this)">Implement</button>
+    <button class="sfp df" onclick="filterBy('verify',this)">Verify impact</button>
+    <button class="sfp df" onclick="filterBy('closed',this)">Closed</button>
+  </div>
+  <div id="lesson-list"></div>
+</div>
+
+<div class="view" id="v-dashboard">
+  <div class="metrics">
+    <div class="metric-card"><div class="metric-val">12</div><div class="metric-lbl">Total lessons</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:var(--accent)">5</div><div class="metric-lbl">In progress</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:var(--green)">4</div><div class="metric-lbl">Verified impact</div></div>
+    <div class="metric-card"><div class="metric-val" style="color:var(--amber)">3</div><div class="metric-lbl">Awaiting action</div></div>
+  </div>
+  <div class="dash-row">
+    <div class="dash-card">
+      <div class="dash-lbl">Top themes</div>
+      <div class="theme-item"><span class="theme-name">Governance</span><div class="theme-bar-bg"><div class="theme-bar-fill" style="width:90%"></div></div><span class="theme-cnt">5</span></div>
+      <div class="theme-item"><span class="theme-name">Stakeholder</span><div class="theme-bar-bg"><div class="theme-bar-fill" style="width:65%"></div></div><span class="theme-cnt">4</span></div>
+      <div class="theme-item"><span class="theme-name">Process</span><div class="theme-bar-bg"><div class="theme-bar-fill" style="width:50%"></div></div><span class="theme-cnt">3</span></div>
+      <div class="theme-item"><span class="theme-name">Technical</span><div class="theme-bar-bg"><div class="theme-bar-fill" style="width:30%"></div></div><span class="theme-cnt">2</span></div>
+      <div class="theme-item"><span class="theme-name">People &amp; culture</span><div class="theme-bar-bg"><div class="theme-bar-fill" style="width:15%"></div></div><span class="theme-cnt">1</span></div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-lbl">Recent activity</div>
+      <div class="recent-item"><div class="rdot"></div><div><strong>Unclear RACI delayed sign-off</strong> — moved to Action</div></div>
+      <div class="recent-item"><div class="rdot" style="background:var(--green)"></div><div><strong>No lessons at initiation</strong> — impact verified</div></div>
+      <div class="recent-item"><div class="rdot"></div><div><strong>Planview access restricted</strong> — owner assigned</div></div>
+      <div class="recent-item"><div class="rdot" style="background:var(--amber)"></div><div><strong>Retro skipped at go-live</strong> — awaiting triage</div></div>
+      <div class="recent-item"><div class="rdot" style="background:var(--green)"></div><div><strong>Insufficient UAT time</strong> — closed</div></div>
+    </div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-lbl">Lifecycle funnel</div>
+    <div class="funnel-wrap" id="funnel">
+      <div class="funnel-col"><div class="funnel-bar" id="fb0" style="background:#3D35C8"></div><div class="funnel-lbl">Triage</div></div>
+      <div class="funnel-col"><div class="funnel-bar" id="fb1" style="background:#6B64D8"></div><div class="funnel-lbl">Enrich</div></div>
+      <div class="funnel-col"><div class="funnel-bar" id="fb2" style="background:#9994E8"></div><div class="funnel-lbl">Action</div></div>
+      <div class="funnel-col"><div class="funnel-bar" id="fb3" style="background:#C2BFF5"></div><div class="funnel-lbl">Implement</div></div>
+      <div class="funnel-col"><div class="funnel-bar" id="fb4" style="background:#1A7F5A"></div><div class="funnel-lbl">Verify</div></div>
+      <div class="funnel-col"><div class="funnel-bar" id="fb5" style="background:#86EFAC"></div><div class="funnel-lbl">Closed</div></div>
+    </div>
+  </div>
+  <div class="dash-card" style="margin-top:10px">
+    <div class="dash-lbl">Overall progress</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:5px">
+      <div style="flex:1"><div style="font-size:11px;color:var(--text2);margin-bottom:3px">Lesson lifecycle completion rate</div><div style="height:7px;border-radius:4px;background:var(--border);overflow:hidden"><div style="height:100%;width:62%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--green))"></div></div></div>
+      <div style="font-size:18px;font-weight:600;color:var(--accent)">62%</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STAGES=['triage','enrich','action','implement','verify','closed'];
+const SL=['Triage','Enrich','Action','Implement','Verify impact','Closed'];
+const CK=[['PM review complete','Category confirmed','Duplicates checked'],['Root cause documented','Evidence attached','Severity scored'],['Owner assigned','Steps defined','Target date set'],['25% progress','50% progress','75% progress','Completed'],['Outcome measured','Impact rated','Learning confirmed'],['Added to repository','Digest updated','Gating checklist updated']];
+const SC=['b-amber','b-purple','b-teal','b-teal','b-green','b-gray'];
+let lessons=[
+  {id:1,title:'Unclear RACI caused stakeholder sign-off delays',phase:'Execution',theme:'Governance',sev:'High',stage:2,checks:[3,3,2],open:false},
+  {id:2,title:'No lessons reviewed at project initiation',phase:'Initiation',theme:'Process',sev:'Medium',stage:5,checks:[3,3,4,5,3],open:false},
+  {id:3,title:'Planview access restricted to PM only',phase:'Planning',theme:'Tooling',sev:'Medium',stage:1,checks:[3,1],open:false},
+  {id:4,title:'Retrospective skipped at EWM go-live milestone',phase:'Execution',theme:'Governance',sev:'High',stage:0,checks:[1],open:false},
+  {id:5,title:'Insufficient UAT time due to late design freeze',phase:'Execution',theme:'Stakeholder',sev:'Critical',stage:5,checks:[3,3,4,5,5,3],open:false},
+];
+let filter='all';
+function showView(v,btn){document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));document.getElementById('v-'+v).classList.add('active');if(btn)btn.classList.add('active');if(v==='tracker')renderLessons();if(v==='dashboard')renderFunnel();}
+function tog(el){el.classList.toggle('on');}
+function solo(el,rid){document.querySelectorAll('#'+rid+' .pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');}
+function checkAI(v){document.getElementById('ai-hint').style.display=v.length>15?'block':'none';}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function submitLesson(){const title=document.getElementById('f-title').value.trim();if(!title){document.getElementById('f-title').focus();return;}lessons.unshift({id:Date.now(),title,phase:'Execution',theme:'Process',sev:'Medium',stage:0,checks:[0],open:false});document.getElementById('f-title').value='';document.getElementById('f-what').value='';document.getElementById('f-impact').value='';document.getElementById('ai-hint').style.display='none';showToast('Lesson submitted for triage');showView('tracker',document.querySelectorAll('.tab')[1]);}
+function filterBy(s,btn){filter=s;document.querySelectorAll('.sfp').forEach(p=>p.classList.remove('active'));btn.classList.add('active');renderLessons();}
+function sevColor(s){return s==='Critical'?'b-red':s==='High'?'b-amber':s==='Medium'?'b-purple':'b-gray';}
+function progress(l){const total=CK.slice(0,l.stage+1).reduce((a,c)=>a+c.length,0);const done=l.checks.reduce((a,b)=>a+b,0);return Math.min(100,Math.round(done/total*100));}
+function renderJourney(l){return STAGES.map((s,i)=>{const isDone=i<l.stage,isActive=i===l.stage,isFuture=i>l.stage,doneCnt=l.checks[i]||0,chks=CK[i],dotClass=isDone?'done':isActive?'active':'',dotIcon=isDone?'✓':isActive?'●':'',nameClass=isFuture?'muted':'',show=isDone||isActive;const checksHtml=show?`<div class="j-checks">${chks.map((c,ci)=>{const cls=ci<doneCnt?'ck-done':(ci===doneCnt&&isActive)?'ck-active':'ck-todo';return`<div class="j-chk ${cls}"><div class="j-chk-dot"></div>${c}</div>`;}).join('')}</div>${isActive&&doneCnt<chks.length?`<button class="adv-btn" onclick="advCheck(event,${l.id},${i})">Mark next checkpoint ✓</button>`:''}${isActive&&doneCnt>=chks.length&&i<STAGES.length-1?`<button class="adv-btn" onclick="advStage(event,${l.id})">Move to ${SL[i+1]} →</button>`:''}`:'' ;return`<div class="j-step"><div class="j-rail"><div class="j-dot ${dotClass}">${dotIcon}</div>${i<STAGES.length-1?'<div class="j-line"></div>':''}</div><div class="j-body"><div class="j-sname ${nameClass}">${SL[i]}</div>${checksHtml}</div></div>`;}).join('');}
+function renderLessons(){const list=document.getElementById('lesson-list');const shown=filter==='all'?lessons:lessons.filter(l=>STAGES[l.stage]===filter);if(!shown.length){list.innerHTML='<div class="empty">No lessons in this stage yet.</div>';return;}list.innerHTML=shown.map(l=>{const prog=progress(l),sc=SC[l.stage],sevc=sevColor(l.sev);return`<div class="lcard ${l.open?'open':''}" onclick="toggleCard(${l.id})"><div class="lcard-top"><div style="flex:1"><div class="lcard-title">${l.title}</div><div class="lcard-meta"><span class="badge b-teal">${l.phase}</span><span class="badge b-purple">${l.theme}</span><span class="badge ${sevc}">${l.sev}</span></div></div><span class="stage-tag ${sc}">${SL[l.stage]}</span></div><div class="prog-wrap"><div class="prog-fill ${l.stage>=4?'g':''}" style="width:${prog}%"></div></div><div class="journey ${l.open?'open':''}">${renderJourney(l)}</div></div>`;}).join('');}
+function toggleCard(id){const l=lessons.find(x=>x.id===id);if(l){l.open=!l.open;renderLessons();}}
+function advCheck(e,id,si){e.stopPropagation();const l=lessons.find(x=>x.id===id);if(!l)return;if(!l.checks[si])l.checks[si]=0;if(l.checks[si]<CK[si].length)l.checks[si]++;renderLessons();showToast('Checkpoint marked ✓');}
+function advStage(e,id){e.stopPropagation();const l=lessons.find(x=>x.id===id);if(!l||l.stage>=STAGES.length-1)return;l.stage++;if(!l.checks[l.stage])l.checks[l.stage]=0;renderLessons();showToast('Moved to '+SL[l.stage]);}
+function renderFunnel(){const counts=[0,0,0,0,0,0];lessons.forEach(l=>counts[l.stage]++);const max=Math.max(...counts,1);counts.forEach((c,i)=>{const bar=document.getElementById('fb'+i);if(bar)bar.style.height=Math.round(c/max*60+8)+'px';});}
+renderLessons();renderFunnel();
+</script>
